@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>集团智能诉讼管理平台 - 动态演示版</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(180deg, #f8fafc 0%, #fff7ed 100%);
+      color: #111827;
+    }
+    .glass {
+      background: rgba(255,255,255,0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(251,146,60,0.18);
+      box-shadow: 0 10px 30px rgba(15,23,42,0.08);
+    }
+    .section-card {
+      border-radius: 20px;
+      border: 1px solid rgba(251,146,60,0.22);
+      background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(255,247,237,0.96) 100%);
+      box-shadow: 0 16px 40px rgba(15,23,42,0.08);
+    }
+    .metric-card {
+      border-radius: 18px;
+      background: white;
+      border: 1px solid rgba(251,146,60,0.2);
+      box-shadow: 0 8px 20px rgba(15,23,42,0.06);
+    }
+    .layer-tag {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      letter-spacing: 2px;
+      background: #4b5563;
+      color: white;
+      border-radius: 16px;
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      padding: 14px 8px;
+    }
+    .module {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 6px 16px rgba(15,23,42,0.05);
+      transition: all .25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .module:hover {
+      transform: translateY(-3px);
+      border-color: rgba(249,115,22,0.4);
+      box-shadow: 0 14px 28px rgba(249,115,22,0.12);
+    }
+    .module-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #111827;
+      margin-bottom: 8px;
+    }
+    .module-subtitle {
+      font-size: 13px;
+      color: #6b7280;
+      margin-bottom: 12px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #fff7ed;
+      border: 1px solid rgba(249,115,22,0.22);
+      color: #9a3412;
+      font-size: 12px;
+      font-weight: 600;
+      margin: 0 6px 8px 0;
+    }
+    .orange-bar {
+      background: linear-gradient(90deg, #fb923c 0%, #f97316 45%, #fdba74 100%);
+      color: white;
+      border-radius: 16px;
+      padding: 10px 16px;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      box-shadow: 0 10px 20px rgba(249,115,22,0.24);
+    }
+    .flow-wrap {
+      background: linear-gradient(180deg, #fff 0%, #fff7ed 100%);
+      border: 1px solid rgba(249,115,22,0.22);
+      border-radius: 18px;
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 8px;
+    }
+    .flow-step {
+      position: relative;
+      min-height: 72px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #fb923c 0%, #f97316 100%);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 8px;
+      clip-path: polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%, 10% 50%);
+      box-shadow: 0 10px 18px rgba(249,115,22,0.18);
+      animation: pulseFlow 3.2s infinite ease-in-out;
+    }
+    .flow-step:nth-child(2){ animation-delay:.15s; }
+    .flow-step:nth-child(3){ animation-delay:.3s; }
+    .flow-step:nth-child(4){ animation-delay:.45s; }
+    .flow-step:nth-child(5){ animation-delay:.6s; }
+    .flow-step:nth-child(6){ animation-delay:.75s; }
+    .flow-step:nth-child(7){ animation-delay:.9s; }
+    .flow-step:nth-child(8){ animation-delay:1.05s; }
+    .flow-step:nth-child(9){ animation-delay:1.2s; }
+    @keyframes pulseFlow {
+      0%,100% { transform: translateY(0); filter: brightness(1); }
+      50% { transform: translateY(-2px); filter: brightness(1.06); }
+    }
+    .data-line {
+      position: relative;
+      height: 8px;
+      margin: 18px 0 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(251,146,60,0.12) 0%, rgba(249,115,22,0.32) 100%);
+      overflow: hidden;
+    }
+    .data-line::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -20%;
+      width: 20%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255,255,255,0) 0%, #f97316 50%, rgba(255,255,255,0) 100%);
+      animation: moving 2.8s linear infinite;
+    }
+    @keyframes moving {
+      from { left: -20%; }
+      to { left: 110%; }
+    }
+    .kpi-num {
+      font-size: 40px;
+      line-height: 1;
+      font-weight: 900;
+      color: #f97316;
+    }
+    .side-goal {
+      position: relative;
+      padding: 18px 18px 18px 84px;
+      border-bottom: 1px dashed rgba(107,114,128,0.28);
+      min-height: 132px;
+    }
+    .side-goal:last-child { border-bottom: none; }
+    .side-no {
+      position: absolute;
+      left: 12px;
+      top: 20px;
+      width: 54px;
+      height: 54px;
+      border-radius: 999px;
+      background: #f97316;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 900;
+      box-shadow: 0 8px 18px rgba(249,115,22,0.28);
+    }
+    .goal-title {
+      color: #f97316;
+      font-size: 22px;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+    .goal-strong {
+      font-size: 20px;
+      font-weight: 900;
+      color: #111827;
+      margin-bottom: 4px;
+    }
+    .tiny {
+      font-size: 12px;
+      color: #6b7280;
+    }
+    .floating-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #f97316;
+      opacity: .6;
+      animation: floaty 2.2s infinite ease-in-out;
+      display: inline-block;
+      margin-right: 6px;
+    }
+    @keyframes floaty {
+      0%,100%{ transform: translateY(0); opacity:.45; }
+      50%{ transform: translateY(-4px); opacity:1; }
+    }
+    .grid-soft {
+      background-image:
+        linear-gradient(rgba(249,115,22,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(249,115,22,0.05) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="max-w-[1620px] mx-auto p-6 lg:p-8">
+    <div class="section-card p-6 lg:p-8 grid-soft">
+      <div class="flex items-start justify-between gap-6 flex-wrap">
+        <div>
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-12 h-12 rounded-full bg-orange-500 text-white flex items-center justify-center text-3xl font-black shadow-lg">B</div>
+            <div class="text-[20px] lg:text-[28px] font-black text-orange-500">法律处置与决策支持整体方案</div>
+          </div>
+          <h1 class="text-[34px] lg:text-[56px] leading-tight font-black tracking-tight max-w-[1180px]">
+            围绕案件管理为核心，<span class="text-orange-500">以 AI+数据</span> 驱动，构建智能化、可视化、协同化的集团智能诉讼管理平台
+          </h1>
+          <p class="mt-4 text-gray-600 text-lg lg:text-xl">整合集团各专业公司案件、业务、法务及法律生态数据，打造“分析—预警—协同—决策”一体化诉讼工作台</p>
+        </div>
+      </div>
+
+      <div class="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="metric-card p-5">
+          <div class="tiny mb-2">覆盖范围</div>
+          <div class="kpi-num">30+</div>
+          <div class="text-lg font-bold mt-2">专业公司 / 业务单元接入</div>
+          <div class="tiny mt-1">统一纳入集团诉讼数据底座</div>
+        </div>
+        <div class="metric-card p-5">
+          <div class="tiny mb-2">流程线上化</div>
+          <div class="kpi-num">100%</div>
+          <div class="text-lg font-bold mt-2">案件主流程线上可视</div>
+          <div class="tiny mt-1">从登记到结案全链路穿透管理</div>
+        </div>
+        <div class="metric-card p-5">
+          <div class="tiny mb-2">AI场景建设</div>
+          <div class="kpi-num">10+</div>
+          <div class="text-lg font-bold mt-2">识别 / 预警 / 分析场景</div>
+          <div class="tiny mt-1">支撑智能问数、预测、研判和推荐</div>
+        </div>
+        <div class="metric-card p-5">
+          <div class="tiny mb-2">管理时效目标</div>
+          <div class="kpi-num">T+0</div>
+          <div class="text-lg font-bold mt-2">风险识别与看板更新</div>
+          <div class="tiny mt-1">从事后统计走向实时感知与预警</div>
+        </div>
+      </div>
+
+      <div class="mt-8 h-[2px] bg-orange-300"></div>
+
+      <div class="mt-8 grid grid-cols-1 xl:grid-cols-[1.7fr_0.9fr] gap-6 items-start">
+        <div class="space-y-5">
+          <div class="text-center">
+            <div class="inline-block text-[36px] lg:text-[52px] font-black border-b-[6px] border-orange-500 px-8 pb-1">集团诉讼管理平台</div>
+          </div>
+
+          <div class="glass rounded-[22px] p-4 lg:p-5">
+            <div class="grid grid-cols-[56px_1fr] gap-4 items-stretch">
+              <div class="layer-tag">用户</div>
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div class="module">
+                  <div class="module-title">管理人员</div>
+                  <div class="pill">集团负责人</div>
+                  <div class="pill">专业公司管理</div>
+                  <div class="module-subtitle">面向集团与成员公司管理层，统一提供经营分析和决策视图</div>
+                </div>
+                <div class="module">
+                  <div class="module-title">诉讼人员</div>
+                  <div class="pill">法务专员</div>
+                  <div class="pill">业务协同人员</div>
+                  <div class="pill">外部律师</div>
+                  <div class="module-subtitle">覆盖办案、跟踪、协同、查询和执行等一线作业场景</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass rounded-[22px] p-4 lg:p-5">
+            <div class="grid grid-cols-[56px_1fr] gap-4 items-stretch">
+              <div class="layer-tag">应用层</div>
+              <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                <div class="module">
+                  <div class="module-title">作业中心</div>
+                  <div class="module-subtitle">围绕案件办理，统一入口、统一台账、统一协同</div>
+                  <div class="pill">任务中心</div><div class="pill">案件查询</div><div class="pill">统一搜索</div>
+                  <div class="pill">材料查看</div><div class="pill">智能问答</div><div class="pill">AI工具</div>
+                  <div class="data-line"></div>
+                  <div class="tiny"><span class="floating-dot"></span>支撑办案、查询、催办、沟通与材料处理</div>
+                </div>
+                <div class="module">
+                  <div class="module-title">经营中心</div>
+                  <div class="module-subtitle">围绕集团和成员公司经营管理，提供穿透式分析视图</div>
+                  <div class="pill">管理报表</div><div class="pill">固定报表</div><div class="pill">随机报表</div>
+                  <div class="pill">健康度看板</div><div class="pill">1+N驾驶舱</div>
+                  <div class="data-line"></div>
+                  <div class="tiny"><span class="floating-dot"></span>形成集团总览 + 成员公司多层级分析看板</div>
+                </div>
+                <div class="module">
+                  <div class="module-title">决策中心</div>
+                  <div class="module-subtitle">围绕问题发现和风险研判，推动管理前置</div>
+                  <div class="pill">预警中心</div><div class="pill">AI智能预测</div>
+                  <div class="pill">智能问数</div><div class="pill">深度研究</div>
+                  <div class="data-line"></div>
+                  <div class="tiny"><span class="floating-dot"></span>从人工发现升级为主动识别和实时预警</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass rounded-[22px] p-4 lg:p-5">
+            <div class="grid grid-cols-[56px_1fr] gap-4 items-stretch">
+              <div class="layer-tag">能力层</div>
+              <div>
+                <div class="orange-bar mb-4 text-center">AI驱动能力</div>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                  <div class="module">
+                    <div class="module-title">AI治理与协同</div>
+                    <div class="module-subtitle">保证AI在集团场景下可控、可信、可追溯</div>
+                    <div class="pill">身份与权限</div><div class="pill">流程编排</div><div class="pill">人机协同</div>
+                    <div class="pill">审计追踪</div><div class="pill">反馈学习</div><div class="pill">风险分级</div>
+                  </div>
+                  <div class="module">
+                    <div class="module-title">AI创新能力底座</div>
+                    <div class="module-subtitle">支撑诉讼管理场景的统一智能引擎</div>
+                    <div class="pill">智能体编排</div><div class="pill">大模型能力</div><div class="pill">Workflow/工具调用</div>
+                    <div class="pill">知识增强 RAG</div><div class="pill">多模型接入</div>
+                    <div class="tiny mt-2">支持 DeepSeek / GPT / Gemini 等模型统一调度</div>
+                  </div>
+                  <div class="module">
+                    <div class="module-title">专业分析能力</div>
+                    <div class="module-subtitle">把AI能力转化为可落地的诉讼管理动作</div>
+                    <div class="pill">风险识别</div><div class="pill">智能问数</div><div class="pill">深度分析</div>
+                    <div class="pill">专题研究</div><div class="pill">报告生成</div><div class="pill">律师推荐</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flow-wrap">
+            <div class="flex items-center justify-between flex-wrap gap-3 mb-3">
+              <div class="text-[24px] lg:text-[32px] font-black">案件主流程</div>
+              <div class="tiny">贯穿案件全生命周期，实现过程可控、结果可追溯</div>
+            </div>
+            <div class="flow">
+              <div class="flow-step">案件登记</div>
+              <div class="flow-step">立案管理</div>
+              <div class="flow-step">案件分派</div>
+              <div class="flow-step">律师选聘</div>
+              <div class="flow-step">庭前准备</div>
+              <div class="flow-step">庭审跟踪</div>
+              <div class="flow-step">判决执行</div>
+              <div class="flow-step">结案归档</div>
+              <div class="flow-step">复盘问责</div>
+            </div>
+          </div>
+
+          <div class="glass rounded-[22px] p-4 lg:p-5">
+            <div class="grid grid-cols-[56px_1fr] gap-4 items-stretch">
+              <div class="layer-tag">数据层</div>
+              <div class="grid grid-cols-1 lg:grid-cols-4 gap-4">
+                <div class="module">
+                  <div class="module-title">BU业务数据</div>
+                  <div class="pill">LDC数据</div><div class="pill">案件系统</div><div class="pill">业务系统</div>
+                  <div class="pill">合同</div><div class="pill">交易</div><div class="pill">财务</div><div class="pill">风险数据</div>
+                </div>
+                <div class="module">
+                  <div class="module-title">诉讼中台数据</div>
+                  <div class="pill">案件主数据</div><div class="pill">流程数据</div><div class="pill">材料数据</div>
+                  <div class="pill">指标体系</div><div class="pill">标签体系</div><div class="pill">预警信息</div>
+                </div>
+                <div class="module">
+                  <div class="module-title">法律生态数据</div>
+                  <div class="pill">裁判文书</div><div class="pill">律师数据</div><div class="pill">法律法规</div>
+                  <div class="pill">法院公告</div><div class="pill">执行信息</div>
+                </div>
+                <div class="module">
+                  <div class="module-title">人员与资源数据</div>
+                  <div class="pill">法务人员</div><div class="pill">外部律师</div><div class="pill">绩效数据</div>
+                  <div class="pill">胜诉率</div><div class="pill">资源画像</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass rounded-[22px] p-4 lg:p-5">
+            <div class="grid grid-cols-[56px_1fr] gap-4 items-stretch">
+              <div class="layer-tag">底座</div>
+              <div class="module">
+                <div class="module-title">基础架构与治理能力</div>
+                <div class="pill">数据接入</div><div class="pill">系统集成</div><div class="pill">主数据管理</div><div class="pill">数据治理</div>
+                <div class="pill">指标标签体系</div><div class="pill">权限安全</div><div class="pill">存储</div><div class="pill">数据库</div>
+                <div class="pill">中间件</div><div class="pill">大数据平台</div>
+                <div class="tiny mt-2">支撑集团统一标准、统一口径、统一安全和统一能力输出</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card p-5 lg:p-6 sticky top-4">
+          <div class="text-center text-[34px] lg:text-[48px] font-black mb-4">目标效果</div>
+
+          <div class="side-goal">
+            <div class="side-no">1</div>
+            <div class="goal-title">集团诉讼决策可视化</div>
+            <div class="goal-strong">1张图，形成集团诉讼风险全景图与多层级驾驶舱</div>
+            <div class="text-base lg:text-lg text-gray-700 leading-relaxed">实现案件、金额、风险、进度“一图穿透”，为集团和成员公司管理层提供统一决策视图。</div>
+          </div>
+
+          <div class="side-goal">
+            <div class="side-no">2</div>
+            <div class="goal-title">AI驱动问题发现</div>
+            <div class="goal-strong">50%+ 重大案件与高风险问题发现效率提升</div>
+            <div class="text-base lg:text-lg text-gray-700 leading-relaxed">自动识别重大案件、败诉高风险、异常费用和集中类案，从“人工发现”升级为“主动预警”。</div>
+          </div>
+
+          <div class="side-goal">
+            <div class="side-no">3</div>
+            <div class="goal-title">全流程协同提效</div>
+            <div class="goal-strong">30%+ 人工汇总、重复填报和跨系统切换成本下降</div>
+            <div class="text-base lg:text-lg text-gray-700 leading-relaxed">打通案件登记、分派、选聘、庭审、执行、结案全流程，提升集团诉讼管理协同效率和过程管控能力。</div>
+          </div>
+
+          <div class="side-goal">
+            <div class="side-no">4</div>
+            <div class="goal-title">数字化基础能力建设</div>
+            <div class="goal-strong">4类库沉淀，完成统一标准、统一标签、统一知识底座建设</div>
+            <div class="text-base lg:text-lg text-gray-700 leading-relaxed">沉淀案件库、类案库、文书库、律师资源库，形成可复制、可扩展、可持续演进的集团级诉讼能力底座。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
